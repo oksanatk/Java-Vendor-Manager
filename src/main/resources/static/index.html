@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Relationship Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <section id="vendor-view" class="app-shell" aria-labelledby="vendor-title">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Supplier Relationship Manager</p>
+                    <h1 id="vendor-title">Vendors</h1>
+                    <p class="muted">Manage active suppliers and their contact information.</p>
+                </div>
+                <div class="actions">
+                    <button id="create-vendor-button" type="button" class="primary-button">Create vendor</button>
+                    <button type="button" class="secondary-button" disabled title="Available in the compliance workflow.">Run Compliance Check</button>
+                </div>
+            </header>
+
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+
+            <section class="content-card" aria-labelledby="active-vendors-title">
+                <h2 id="active-vendors-title">Active vendors</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Contact email</th>
+                                <th>Name</th>
+                                <th>Legal name</th>
+                                <th>UEID</th>
+                                <th>CAGE code</th>
+                                <th><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="vendor-table-body"></tbody>
+                    </table>
+                </div>
+                <p id="empty-state" class="muted" hidden>No active vendors yet. Create the first one.</p>
+            </section>
+        </section>
+    </main>
+
+    <dialog id="vendor-dialog" aria-labelledby="vendor-dialog-title">
+        <form id="vendor-form">
+            <div class="dialog-header">
+                <h2 id="vendor-dialog-title">Create vendor</h2>
+                <button id="close-dialog-button" type="button" class="icon-button" aria-label="Close form">&times;</button>
+            </div>
+
+            <input id="vendor-id" type="hidden">
+
+            <div class="form-grid">
+                <label for="vendor-name">Name
+                    <input id="vendor-name" type="text" required>
+                </label>
+                <label for="legal-name">Legal name
+                    <input id="legal-name" type="text" required>
+                </label>
+                <label for="ueid">UEID
+                    <input id="ueid" type="text" maxlength="12" required>
+                </label>
+                <label for="cage-code">CAGE code
+                    <input id="cage-code" type="text" maxlength="5" required>
+                </label>
+                <label class="full-width" for="contact-email">Contact email
+                    <input id="contact-email" type="email" required>
+                </label>
+            </div>
+
+            <div class="dialog-actions">
+                <button id="cancel-button" type="button" class="secondary-button">Cancel</button>
+                <button id="save-vendor-button" type="submit" class="primary-button">Save vendor</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
